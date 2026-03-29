@@ -1,0 +1,148 @@
+---
+---
+
+<section class="hero" id="hero">
+  <div class="hero-content">
+    <p class="hero-subtitle">Modelo</p>
+    <h1 class="hero-title">Joel Lopez<br/>Arrocha</h1>
+    <div class="hero-line"></div>
+    <p class="hero-location">Vigo, España</p>
+  </div>
+
+  <a href="#about" class="hero-scroll" aria-label="Scroll">
+    <span class="hero-scroll-text">Scroll</span>
+    <div class="hero-scroll-arrow">
+      <svg width="16" height="24" viewBox="0 0 16 24" fill="none">
+        <path d="M8 0V22M8 22L1 15M8 22L15 15" stroke="currentColor" stroke-width="1.5"/>
+      </svg>
+    </div>
+  </a>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    height: 100vh;
+    height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--color-bg);
+    overflow: hidden;
+  }
+
+  .hero-content {
+    text-align: center;
+    padding: 0 var(--container-padding);
+  }
+
+  .hero-subtitle {
+    font-family: var(--font-sans);
+    font-size: 0.8125rem;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.25em;
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-md);
+    opacity: 0;
+    animation: fadeInUp 1s ease 0.2s forwards;
+  }
+
+  .hero-title {
+    font-family: var(--font-serif);
+    font-size: clamp(3rem, 10vw, 7rem);
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--color-text);
+    margin-bottom: var(--space-md);
+    opacity: 0;
+    animation: fadeInUp 1s ease 0.4s forwards;
+  }
+
+  .hero-line {
+    width: 80px;
+    height: 1px;
+    background-color: var(--color-accent);
+    margin: 0 auto var(--space-md);
+    opacity: 0;
+    animation: scaleIn 0.8s ease 0.7s forwards;
+  }
+
+  .hero-location {
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    font-weight: 300;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    opacity: 0;
+    animation: fadeInUp 1s ease 0.9s forwards;
+  }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: var(--space-lg);
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-xs);
+    color: var(--color-text-muted);
+    opacity: 0;
+    animation: fadeInUp 1s ease 1.2s forwards;
+  }
+
+  .hero-scroll:hover {
+    color: var(--color-accent);
+  }
+
+  .hero-scroll-text {
+    font-size: 0.6875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+  }
+
+  .hero-scroll-arrow {
+    animation: bounce 2s ease-in-out infinite;
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes scaleIn {
+    from {
+      opacity: 0;
+      transform: scaleX(0);
+    }
+    to {
+      opacity: 1;
+      transform: scaleX(1);
+    }
+  }
+
+  @keyframes bounce {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(8px);
+    }
+  }
+
+  @media (max-width: 768px) {
+    .hero {
+      height: 90vh;
+      height: 90dvh;
+    }
+  }
+</style>

@@ -1,0 +1,144 @@
+---
+const stats = [
+  { label: 'Nombre', value: 'Joel Lopez Arrocha' },
+  { label: 'Ubicación', value: 'Vigo, Galicia' },
+  { label: 'Altura', value: '1.85 m' },
+  { label: 'Talla', value: '50 EU' },
+  { label: 'Pelo', value: 'Castaño' },
+  { label: 'Ojos', value: 'Marrones' },
+];
+---
+
+<section class="about section" id="about">
+  <div class="container">
+    <p class="section-subtitle">Conóceme</p>
+    <h2 class="section-title">Sobre mí</h2>
+
+    <div class="about-grid">
+      <div class="about-image fade-in-left">
+        <div class="about-image-placeholder">
+          <span>Foto de Joel</span>
+        </div>
+      </div>
+
+      <div class="about-content fade-in-right">
+        <p class="about-text">
+          Modelo profesional con base en Vigo, Galicia. Apasionado por la moda, 
+          la fotografía y las nuevas formas de expresión visual. Combino un enfoque 
+          natural con una presencia versátil que se adapta a editoriales, pasarelas 
+          y campañas comerciales.
+        </p>
+
+        <p class="about-text">
+          Cada proyecto es una oportunidad para contar una historia diferente. 
+          Mi compromiso va más allá de la cámara: trabajo con seriedad, 
+          profesionalismo y una actitud positiva en cada sesión.
+        </p>
+
+        <div class="about-stats">
+          {stats.map((stat) => (
+            <div class="about-stat">
+              <span class="about-stat-label">{stat.label}</span>
+              <span class="about-stat-value">{stat.value}</span>
+            </div>
+          ))}
+        </div>
+
+        <a href="#contact" class="about-cta">Trabajemos juntos</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: var(--space-xl);
+    align-items: center;
+  }
+
+  .about-image-placeholder {
+    aspect-ratio: 3 / 4;
+    background-color: var(--color-bg-alt);
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--color-border);
+  }
+
+  .about-image-placeholder span {
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    color: var(--color-text-muted);
+    letter-spacing: 0.05em;
+  }
+
+  .about-text {
+    font-size: 1.0625rem;
+    line-height: 1.8;
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-md);
+  }
+
+  .about-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-sm);
+    margin-top: var(--space-lg);
+    padding-top: var(--space-lg);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .about-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .about-stat-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--color-text-muted);
+  }
+
+  .about-stat-value {
+    font-family: var(--font-serif);
+    font-size: 1rem;
+    color: var(--color-text);
+  }
+
+  .about-cta {
+    display: inline-block;
+    margin-top: var(--space-lg);
+    padding: 0.875rem 2rem;
+    border: 1px solid var(--color-text);
+    font-size: 0.8125rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    transition: background-color var(--transition-base), color var(--transition-base);
+  }
+
+  .about-cta:hover {
+    background-color: var(--color-text);
+    color: var(--color-bg);
+  }
+
+  @media (max-width: 768px) {
+    .about-grid {
+      grid-template-columns: 1fr;
+      gap: var(--space-lg);
+    }
+
+    .about-image-placeholder {
+      max-width: 350px;
+      margin: 0 auto;
+    }
+
+    .about-stats {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+</style>

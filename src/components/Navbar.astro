@@ -1,0 +1,186 @@
+---
+const links = [
+  { label: 'Sobre mí', href: '#about' },
+  { label: 'Galería', href: '#gallery' },
+  { label: 'Colaboraciones', href: '#collaborations' },
+  { label: 'Contacto', href: '#contact' },
+];
+---
+
+<nav class="navbar" id="navbar">
+  <div class="container navbar-inner">
+    <a href="/" class="navbar-logo">Joel Lopez Arrocha</a>
+
+    <button class="navbar-toggle" id="navToggle" aria-label="Menú">
+      <span class="navbar-toggle-line"></span>
+      <span class="navbar-toggle-line"></span>
+      <span class="navbar-toggle-line"></span>
+    </button>
+
+    <ul class="navbar-links" id="navLinks">
+      {links.map((link) => (
+        <li>
+          <a href={link.href} class="navbar-link">{link.label}</a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</nav>
+
+<style>
+  .navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    padding: var(--space-sm) 0;
+    transition: background-color var(--transition-base), box-shadow var(--transition-base), padding var(--transition-base);
+  }
+
+  .navbar.scrolled {
+    background-color: rgba(250, 248, 245, 0.95);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 1px 0 var(--color-border);
+    padding: 0.5rem 0;
+  }
+
+  .navbar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .navbar-logo {
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    color: var(--color-text);
+    transition: color var(--transition-fast);
+  }
+
+  .navbar-logo:hover {
+    color: var(--color-accent);
+  }
+
+  .navbar-links {
+    display: flex;
+    gap: var(--space-lg);
+    align-items: center;
+  }
+
+  .navbar-link {
+    font-size: 0.8125rem;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--color-text-muted);
+    position: relative;
+    padding: 0.25rem 0;
+  }
+
+  .navbar-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background-color: var(--color-accent);
+    transition: width var(--transition-base);
+  }
+
+  .navbar-link:hover {
+    color: var(--color-text);
+  }
+
+  .navbar-link:hover::after {
+    width: 100%;
+  }
+
+  .navbar-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    padding: 4px;
+    z-index: 101;
+  }
+
+  .navbar-toggle-line {
+    display: block;
+    width: 24px;
+    height: 1.5px;
+    background-color: var(--color-text);
+    transition: transform var(--transition-base), opacity var(--transition-fast);
+  }
+
+  .navbar-toggle.active .navbar-toggle-line:nth-child(1) {
+    transform: translateY(6.5px) rotate(45deg);
+  }
+
+  .navbar-toggle.active .navbar-toggle-line:nth-child(2) {
+    opacity: 0;
+  }
+
+  .navbar-toggle.active .navbar-toggle-line:nth-child(3) {
+    transform: translateY(-6.5px) rotate(-45deg);
+  }
+
+  @media (max-width: 768px) {
+    .navbar-toggle {
+      display: flex;
+    }
+
+    .navbar-links {
+      position: fixed;
+      top: 0;
+      right: -100%;
+      width: 100%;
+      height: 100dvh;
+      flex-direction: column;
+      justify-content: center;
+      gap: var(--space-lg);
+      background-color: var(--color-bg);
+      transition: right var(--transition-slow);
+    }
+
+    .navbar-links.open {
+      right: 0;
+    }
+
+    .navbar-link {
+      font-size: 1.125rem;
+      letter-spacing: 0.15em;
+    }
+  }
+</style>
+
+<script>
+  const navbar = document.getElementById('navbar');
+  const toggle = document.getElementById('navToggle');
+  const links = document.getElementById('navLinks');
+
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 50) {
+      navbar?.classList.add('scrolled');
+    } else {
+      navbar?.classList.remove('scrolled');
+    }
+  });
+
+  toggle?.addEventListener('click', () => {
+    toggle.classList.toggle('active');
+    links?.classList.toggle('open');
+    document.body.style.overflow = links?.classList.contains('open') ? 'hidden' : '';
+  });
+
+  links?.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => {
+      toggle?.classList.remove('active');
+      links.classList.remove('open');
+      document.body.style.overflow = '';
+    });
+  });
+</script>

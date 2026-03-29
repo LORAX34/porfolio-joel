@@ -1,0 +1,156 @@
+---
+const photos = [
+  { id: 1, category: 'Editorial' },
+  { id: 2, category: 'Comercial' },
+  { id: 3, category: 'Pasarela' },
+  { id: 4, category: 'Editorial' },
+  { id: 5, category: 'Comercial' },
+  { id: 6, category: 'Editorial' },
+];
+
+const categories = ['Todos', 'Editorial', 'Comercial', 'Pasarela'];
+---
+
+<section class="gallery section section-alt" id="gallery">
+  <div class="container">
+    <p class="section-subtitle">Portfolio</p>
+    <h2 class="section-title">Galería</h2>
+
+    <div class="gallery-filters">
+      {categories.map((cat, i) => (
+        <button
+          class={`gallery-filter ${i === 0 ? 'active' : ''}`}
+          data-filter={cat.toLowerCase()}
+        >
+          {cat}
+        </button>
+      ))}
+    </div>
+
+    <div class="gallery-grid">
+      {photos.map((photo) => (
+        <div class="gallery-item fade-in" data-category={photo.category.toLowerCase()}>
+          <div class="gallery-item-placeholder">
+            <div class="gallery-item-overlay">
+              <span class="gallery-item-category">{photo.category}</span>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .gallery-filters {
+    display: flex;
+    justify-content: center;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-lg);
+    flex-wrap: wrap;
+  }
+
+  .gallery-filter {
+    padding: 0.5rem 1.25rem;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--color-text-muted);
+    border: 1px solid transparent;
+    border-radius: 100px;
+    transition: all var(--transition-base);
+  }
+
+  .gallery-filter:hover,
+  .gallery-filter.active {
+    color: var(--color-text);
+    border-color: var(--color-text);
+  }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-sm);
+  }
+
+  .gallery-item {
+    cursor: pointer;
+    overflow: hidden;
+  }
+
+  .gallery-item[hidden] {
+    display: none;
+  }
+
+  .gallery-item-placeholder {
+    aspect-ratio: 2 / 3;
+    background-color: var(--color-bg);
+    border-radius: var(--radius-sm);
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    transition: transform var(--transition-slow);
+  }
+
+  .gallery-item:hover .gallery-item-placeholder {
+    transform: scale(1.02);
+  }
+
+  .gallery-item-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(44, 36, 32, 0.6), transparent 50%);
+    opacity: 0;
+    transition: opacity var(--transition-base);
+    display: flex;
+    align-items: flex-end;
+    padding: var(--space-sm);
+  }
+
+  .gallery-item:hover .gallery-item-overlay {
+    opacity: 1;
+  }
+
+  .gallery-item-category {
+    font-size: 0.6875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--color-white);
+  }
+
+  @media (max-width: 768px) {
+    .gallery-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 480px) {
+    .gallery-grid {
+      grid-template-columns: 1fr;
+      max-width: 350px;
+      margin: 0 auto;
+    }
+  }
+</style>
+
+<script>
+  const filters = document.querySelectorAll('.gallery-filter');
+  const items = document.querySelectorAll('.gallery-item');
+
+  filters.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      filters.forEach((f) => f.classList.remove('active'));
+      btn.classList.add('active');
+
+      const filter = btn.getAttribute('data-filter');
+
+      items.forEach((item) => {
+        if (filter === 'todos' || item.getAttribute('data-category') === filter) {
+          item.removeAttribute('hidden');
+        } else {
+          item.setAttribute('hidden', '');
+        }
+      });
+    });
+  });
+</script>
